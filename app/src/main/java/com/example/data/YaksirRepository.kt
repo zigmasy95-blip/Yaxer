@@ -582,17 +582,23 @@ class YaksirRepository(
         return try {
             val uid = requireUserId()
             check(uid == currentProfile.userId) { "Profile mismatch" }
-            if (task.id in currentProfile.claimedTaskIds) {
+            val today = todayString()
+            val baseClaimed = if (currentProfile.claimedTasksDate == today) {
+                currentProfile.claimedTaskIds
+            } else {
+                emptyList()
+            }
+            if (task.id in baseClaimed) {
                 return Result.success(Unit)
             }
             val userRef = db.collection("users").document(uid)
             path = userRef.path
-            val updatedClaimed = (currentProfile.claimedTaskIds + task.id).distinct().take(20)
+            val updatedClaimed = (baseClaimed + task.id).distinct().take(20)
             userRef.update(
                 mapOf(
                     "coinBalance" to FieldValue.increment(task.rewardCoins),
                     "claimedTaskIds" to updatedClaimed,
-                    "claimedTasksDate" to todayString(),
+                    "claimedTasksDate" to today,
                     "updatedAt" to FieldValue.serverTimestamp()
                 )
             ).await()

@@ -263,11 +263,12 @@ fun ChatDetailScreen(
                             }
                         }
 
-                        // Automatically purge expired messages from Firestore
+                        // Automatically purge expired messages from Firestore once per message
+                        val purgedIds = remember { mutableSetOf<String>() }
                         LaunchedEffect(messagesState.data, currentTimeMillis) {
                             messagesState.data.forEach { msg ->
                                 val exp = msg.expiresAtMillis ?: 0L
-                                if (exp in 1..currentTimeMillis) {
+                                if (exp in 1..currentTimeMillis && purgedIds.add(msg.id)) {
                                     onPurgeExpired(msg.id)
                                 }
                             }

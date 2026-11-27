@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="طلب حذف الحساب والبيانات لتطبيق ياكسر — Account & Data Deletion for Yaksir." />
+  <title>حذف الحساب والبيانات — تطبيق ياكسر | Delete Account — Yaksir</title>
+  <style>
+    :root {
+      --bg: #071018;
+      --bg-elevated: #0c1722;
+      --surface: #0f1e2c;
+      --surface-alt: #16293b;
+      --primary: #10b981;
+      --primary-ink: #022c22;
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --gold: #fbbf24;
+      --text: #e6edf5;
+      --muted: #94a3b8;
+      --border: #1e3347;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fa;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #eef4f8;
+      --primary: #059669;
+      --primary-ink: #ffffff;
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --gold: #b45309;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe4ee;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      border: 1px solid var(--border);
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.65rem;
+      color: var(--primary);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .hidden { display: none; }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="btn" href="index.html" id="back-link">← العودة لسياسة الخصوصية</a>
+      <div class="controls">
+        <button class="btn" type="button" onclick="toggleTheme()" id="theme-toggle">☀️ نهاري</button>
+        <button class="btn btn-primary" type="button" onclick="toggleLang()" id="lang-toggle">English</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div id="ar-view">
+      <div class="card">
+        <h1>طلب حذف الحساب والبيانات — تطبيق ياكسر</h1>
+        <p class="muted">
+          الاسم: <strong>ياكسر (Yaksir)</strong> • المعرّف: <code>com.aistudio.yaksir.vkmqpw</code>
+        </p>
+        <p>
+          يمكنك طلب حذف حسابك وجميع بياناتك المخزنة في خوادم Firebase نهائياً في أي وقت.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>البيانات التي سيتم حذفها عند تقديم الطلب</h2>
+        <ul>
+          <li>ملف الحساب الشخصي في <code>/users/{userId}</code> (الاسم، البريد الإلكتروني، رصيد العملات الافتراضية، المهام).</li>
+          <li>إدخال الدليل العام في <code>/directory/{userId}</code> (الاسم المعروض ومعرّف الدعوة).</li>
+          <li>جميع النسخ الاحتياطية المشفرة في السحابة <code>/users/{userId}/backups</code>.</li>
+          <li>سجل المصادقة في Firebase Authentication ومنشورات المجتمع وغرف المحادثة التي تملكها.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>إرسال طلب حذف الحساب</h2>
+        <form onsubmit="sendDeleteRequest(event, true)">
+          <label for="ar-email">البريد الإلكتروني المرتبط بحساب جوجل</label>
+          <input id="ar-email" type="email" required placeholder="example@gmail.com" />
+
+          <label for="ar-handle">معرّف الدعوة (اختياري، مثل YK-XXXXXX)</label>
+          <input id="ar-handle" type="text" placeholder="YK-..." />
+
+          <label for="ar-notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="ar-notes" rows="3" placeholder="أرغب في حذف حسابي وجميع بياناتي نهائياً..."></textarea>
+
+          <button class="btn btn-danger" type="submit">📧 فتح البريد وإرسال طلب الحذف</button>
+        </form>
+        <p class="muted" style="margin-top: 12px;">
+          أو أرسل رسالة مباشرة إلى <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a> بعنوان: <code>Yaksir Account Deletion Request</code>. تتم معالجة الطلب خلال 7 أيام عمل.
+        </p>
+      </div>
+    </div>
+
+    <div id="en-view" class="hidden">
+      <div class="card">
+        <h1>Account &amp; Data Deletion — Yaksir</h1>
+        <p class="muted">
+          App: <strong>Yaksir (ياكسر)</strong> • Package: <code>com.aistudio.yaksir.vkmqpw</code>
+        </p>
+        <p>
+          You can request permanent deletion of your Yaksir account and all associated Firebase cloud records at any time.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Data Permanently Removed</h2>
+        <ul>
+          <li>Your private user profile in <code>/users/{userId}</code> (name, email, virtual coin balance, quest state).</li>
+          <li>Your public discovery entry in <code>/directory/{userId}</code>.</li>
+          <li>All encrypted cloud backup snapshots in <code>/users/{userId}/backups</code>.</li>
+          <li>Your Firebase Authentication account, authored community posts, and owned chat rooms.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Submit a Deletion Request</h2>
+        <form onsubmit="sendDeleteRequest(event, false)">
+          <label for="en-email">Google Account Email</label>
+          <input id="en-email" type="email" required placeholder="example@gmail.com" />
+
+          <label for="en-handle">Invite Handle (optional, e.g. YK-XXXXXX)</label>
+          <input id="en-handle" type="text" placeholder="YK-..." />
+
+          <label for="en-notes">Additional Notes (optional)</label>
+          <textarea id="en-notes" rows="3" placeholder="Please permanently delete my Yaksir account and cloud data..."></textarea>
+
+          <button class="btn btn-danger" type="submit">📧 Compose Deletion Email</button>
+        </form>
+        <p class="muted" style="margin-top: 12px;">
+          Or email <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a> directly with subject <code>Yaksir Account Deletion Request</code>. Requests are completed within 7 business days.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let isArabic = true;
+    let isDark = true;
+
+    function applyState() {
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+      document.getElementById("ar-view").classList.toggle("hidden", !isArabic);
+      document.getElementById("en-view").classList.toggle("hidden", isArabic);
+      document.getElementById("back-link").textContent = isArabic
+        ? "← العودة لسياسة الخصوصية"
+        : "← Back to Privacy Policy";
+      document.getElementById("lang-toggle").textContent = isArabic ? "English" : "العربية";
+      document.getElementById("theme-toggle").textContent = isDark
+        ? (isArabic ? "☀️ نهاري" : "☀️ Light")
+        : (isArabic ? "🌙 ليلي" : "🌙 Dark");
+    }
+
+    function toggleLang() {
+      isArabic = !isArabic;
+      applyState();
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      applyState();
+    }
+
+    function sendDeleteRequest(e, ar) {
+      e.preventDefault();
+      const email = document.getElementById(ar ? "ar-email" : "en-email").value.trim();
+      const handle = document.getElementById(ar ? "ar-handle" : "en-handle").value.trim();
+      const notes = document.getElementById(ar ? "ar-notes" : "en-notes").value.trim();
+      const subject = encodeURIComponent("Yaksir Account Deletion Request (com.aistudio.yaksir.vkmqpw)");
+      const body = encodeURIComponent(
+        `App: Yaksir (com.aistudio.yaksir.vkmqpw)\n` +
+        `Account Email: ${email}\n` +
+        `Invite Handle: ${handle || "N/A"}\n` +
+        `Notes: ${notes || "Please permanently delete my account and all cloud data."}\n`
+      );
+      window.location.href = `mailto:farayayoh@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    applyState();
+  </script>
+</body>
+</html>

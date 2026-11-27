@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="سياسة الخصوصية الرسمية لتطبيق ياكسر (Yaksir) للرسائل المشفرة — Privacy Policy & Data Safety for Yaksir Encrypted Messenger." />
+  <meta name="theme-color" content="#071018" />
+  <title>سياسة الخصوصية — تطبيق ياكسر | Yaksir Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #071018;
+      --bg-elevated: #0c1722;
+      --surface: #0f1e2c;
+      --surface-alt: #16293b;
+      --primary: #10b981;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --primary-ink: #022c22;
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --text: #e6edf5;
+      --muted: #94a3b8;
+      --border: #1e3347;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.35);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 10px;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f7fa;
+      --bg-elevated: #ffffff;
+      --surface: #ffffff;
+      --surface-alt: #eef4f8;
+      --primary: #059669;
+      --primary-soft: rgba(5, 150, 105, 0.1);
+      --primary-ink: #ffffff;
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe4ee;
+      --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 36%),
+        radial-gradient(circle at top left, rgba(251, 191, 36, 0.08), transparent 28%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: var(--surface-alt);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      border: 1px solid var(--border);
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #065f46);
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-ink);
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    /* Main Layout */
+    .wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 18%, var(--surface)), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      max-width: 72ch;
+      font-size: 1.02rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .meta-value {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 2px;
+      display: block;
+      word-break: break-word;
+    }
+
+    /* Layout Grid: Sidebar TOC + Content */
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .toc {
+        position: static !important;
+      }
+    }
+
+    .toc {
+      position: sticky;
+      top: 84px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+    }
+
+    .toc-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .toc a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Content Cards */
+    .content-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    section.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      scroll-margin-top: 88px;
+    }
+
+    section.card h2 {
+      margin: 0 0 12px;
+      font-size: 1.22rem;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section.card p {
+      margin: 0 0 10px;
+    }
+
+    section.card ul {
+      margin: 8px 0 0;
+      padding-inline-start: 22px;
+    }
+
+    section.card li {
+      margin-bottom: 8px;
+    }
+
+    /* Highlight Grid */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pillar {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .pillar span {
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    /* Data Safety Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      min-width: 540px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: start;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-gold {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    /* Notice Box */
+    .callout {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      font-size: 0.94rem;
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      .topbar, .toc, .no-print { display: none !important; }
+      body { background: #ffffff; color: #000000; }
+      section.card, .hero { box-shadow: none; border-color: #cccccc; background: #ffffff; }
+      .layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🔐</div>
+        <div>
+          <span id="nav-brand-name">ياكسر — مركز الخصوصية والأمان</span>
+          <span class="brand-sub" id="nav-brand-sub">Yaksir Encrypted Messenger</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <a class="btn" href="delete-account.html" id="nav-delete-link">حذف الحساب والبيانات</a>
+        <button class="btn" type="button" onclick="toggleTheme()" id="theme-toggle" aria-label="Toggle theme">☀️ المظهر النهاري</button>
+        <button class="btn no-print" type="button" onclick="window.print()" id="print-btn">🖨️ طباعة</button>
+        <button class="btn btn-primary" type="button" onclick="toggleLang()" id="lang-toggle">English</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrapper">
+    <!-- ==================== ARABIC VERSION ==================== -->
+    <div id="content-ar">
+      <div class="hero">
+        <span class="hero-tag">🛡️ وثيقة رسمية لسياسة الخصوصية وأمان البيانات</span>
+        <h1>سياسة الخصوصية — تطبيق ياكسر (Yaksir)</h1>
+        <p>
+          صُمم تطبيق <strong>ياكسر</strong> ليجعل الخصوصية والتشفير القوي جزءاً أساسياً من تواصلك اليومي.
+          توضح هذه الصفحة بشكل شفاف البيانات التي يجمعها التطبيق، وكيفية تشفيرها، والأذونات المستخدمة،
+          وكيف يمكنك التحكم الكامل في بياناتك أو حذفها في أي وقت.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">اسم التطبيق</span>
+            <span class="meta-value">ياكسر (Yaksir)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">معرّف الحزمة (Package ID)</span>
+            <span class="meta-value"><code>com.aistudio.yaksir.vkmqpw</code></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">تاريخ السريان وآخر تحديث</span>
+            <span class="meta-value">27 نوفمبر 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">بريد الدعم والخصوصية</span>
+            <span class="meta-value"><a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="toc" aria-label="جدول المحتويات">
+          <div class="toc-title">محتويات السياسة</div>
+          <ul>
+            <li><a href="#ar-overview">1. التزامنا بالخصوصية</a></li>
+            <li><a href="#ar-data">2. البيانات التي نجمعها</a></li>
+            <li><a href="#ar-safety">3. ملخص أمان البيانات (Google Play)</a></li>
+            <li><a href="#ar-encryption">4. التشفير والنسخ الاحتياطي</a></li>
+            <li><a href="#ar-permissions">5. أذونات نظام أندرويد</a></li>
+            <li><a href="#ar-community">6. المجتمع وعملات ياكسر</a></li>
+            <li><a href="#ar-third-party">7. مزودو الخدمات السحابية</a></li>
+            <li><a href="#ar-retention">8. الحذف التلقائي وحذف الحساب</a></li>
+            <li><a href="#ar-children">9. خصوصية الأطفال</a></li>
+            <li><a href="#ar-contact">10. التواصل والتعديلات</a></li>
+          </ul>
+        </aside>
+
+        <div class="content-col">
+          <section class="card" id="ar-overview">
+            <h2>1. التزامنا بالخصوصية</h2>
+            <p>
+              يقدّم تطبيق <strong>ياكسر</strong> خدمة مراسلة فورية مشفرة ومزامنة سحابية آمنة مع ساحة مجتمعية ونظام مكافآت رقمية.
+              نحن لا نبيع بياناتك الشخصية، ولا نعرض إعلانات مستهدفة، ولا نستخدم برمجيات تتبع أو وسطاء بيانات.
+            </p>
+            <div class="pillars">
+              <div class="pillar">
+                <strong>تشفير AES-256-GCM</strong>
+                <span>تُشفّر الرسائل والصور والملفات محلياً على جهازك قبل إرسالها إلى السحابة.</span>
+              </div>
+              <div class="pillar">
+                <strong>تقليل الأذونات</strong>
+                <span>نعتمد على منتقي الصور النظامي دون طلب صلاحية الوصول إلى كامل ملفات الجهاز.</span>
+              </div>
+              <div class="pillar">
+                <strong>حذف تلقائي مرن</strong>
+                <span>تحكم بمدة بقاء الرسائل في أي محادثة من 10 ثوانٍ حتى 24 ساعة.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="ar-data">
+            <h2>2. البيانات التي نجمعها وكيف نستخدمها</h2>
+            <ul>
+              <li>
+                <strong>بيانات المصادقة والحساب (Google Sign-In):</strong>
+                عند تسجيل الدخول عبر حساب جوجل من خلال مدير بيانات الاعتماد (Credential Manager)، نستلم معرّف المستخدم الفريد في Firebase (<code>UID</code>)، والاسم المعروض، وعنوان البريد الإلكتروني. يُحفظ البريد الإلكتروني في ملفك الشخصي الخاص ولا يُعرض للعامة.
+              </li>
+              <li>
+                <strong>دليل المستخدمين العام (Non-PII Directory):</strong>
+                لتمكينك من بدء محادثات مع مستخدمين آخرين، يشارك ملف الدليل الخاص بك الاسم المعروض، ومعرّف الدعوة (مثل <code>YK-XXXXXX</code>)، وحالة شارة VIP فقط — بدون بريدك الإلكتروني.
+              </li>
+              <li>
+                <strong>الرسائل والوسائط المشفرة:</strong>
+                تُشفّر النصوص والصور المضغوطة (بحد أقصى 560 بكسل) والملفات المرفقة على جهازك قبل تخزينها في Cloud Firestore لتوصيلها لأطراف المحادثة.
+              </li>
+              <li>
+                <strong>منشورات المجتمع ونظام العملات:</strong>
+                عند النشر أو التفاعل في تبويب «المجتمع»، تُحفظ نصوص المنشورات العامة، والملصقات المرفقة، وعدد الإعجابات، ورصيد عملات ياكسر الرقمية، وتقدم المهام اليومية.
+              </li>
+              <li>
+                <strong>التفضيلات المحلية على الجهاز (DataStore):</strong>
+                تُخزن إعدادات المظهر (داكن/فاتح/تلقائي)، واللغة (العربية/الإنجليزية)، وتفعيل الإشعارات، وعبارات المرور المخصصة للمحادثات محلياً على جهازك.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="ar-safety">
+            <h2>3. ملخص أمان البيانات (متوافق مع Google Play)</h2>
+            <p>يوضح الجدول التالي أنواع البيانات المعالجة داخل التطبيق والغرض منها:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>فئة البيانات</th>
+                    <th>البيانات المحددة</th>
+                    <th>الغرض</th>
+                    <th>الحماية والمشاركة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>معلومات الحساب</strong></td>
+                    <td>الاسم المعروض، البريد الإلكتروني، معرّف UID</td>
+                    <td>إنشاء الحساب والمزامنة السحابية</td>
+                    <td><span class="badge">تشفير أثناء النقل</span> لا تُشارك مع معلنين</td>
+                  </tr>
+                  <tr>
+                    <td><strong>الرسائل والمرفقات</strong></td>
+                    <td>رسائل نصية، صور، ملفات، ملصقات</td>
+                    <td>التراسل الفوري والمجموعات</td>
+                    <td><span class="badge">تشفير AES-256-GCM</span> مقصورة على أعضاء الغرفة</td>
+                  </tr>
+                  <tr>
+                    <td><strong>النسخ الاحتياطي</strong></td>
+                    <td>ملفات النسخ السحابية أو المحلية (<code>.yks</code>)</td>
+                    <td>استعادة المحادثات عند الطلب</td>
+                    <td><span class="badge">PBKDF2 + AES-256-GCM</span> محمي بكلمة مرورك</td>
+                  </tr>
+                  <tr>
+                    <td><strong>التفاعل داخل التطبيق</strong></td>
+                    <td>رصيد العملات، المهام، منشورات المجتمع</td>
+                    <td>المكافآت والخصائص التفاعلية</td>
+                    <td><span class="badge badge-gold">عملات افتراضية</span> دون معاملات مالية حقيقية</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="ar-encryption">
+            <h2>4. آلية التشفير والنسخ الاحتياطي</h2>
+            <ul>
+              <li>
+                <strong>تشفير المحادثات:</strong> تُشفّر جميع الرسائل باستخدام خوارزمية <code>AES-256-GCM</code> مع متجه تهيئة عشوائي (IV) فريد لكل رسالة وبصمة تحقق من المفتاح (<code>SHA-256 Fingerprint</code>).
+              </li>
+              <li>
+                <strong>عبارة المرور المخصصة (Zero-Knowledge Optional):</strong> يمكنك تعيين عبارة مرور سرية لأي غرفة محادثة؛ في هذه الحالة لا يمكن لأي شخص (بما في ذلك الخادم) قراءة الرسائل بدون إدخال عبارة المرور الصحيحة على جهازه.
+              </li>
+              <li>
+                <strong>النسخ الاحتياطي المشفر:</strong> عند إنشاء نسخة احتياطية سحابية أو تصدير ملف <code>.yks</code> محلي، يُشتق مفتاح التشفير من كلمة مرورك عبر <code>PBKDF2-HMAC-SHA256</code> (12,000 دورة مع Salt عشوائي) ثم يُشفّر المحتوى بـ <code>AES-256-GCM</code>. نحن لا نخزن كلمة مرور النسخة الاحتياطية ولا يمكننا استعادتها إذا فقدتها.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="ar-permissions">
+            <h2>5. أذونات نظام أندرويد</h2>
+            <ul>
+              <li><strong>الإنترنت وحالة الشبكة (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> أذونات أساسية لمزامنة الرسائل والمصادقة مع Firebase.</li>
+              <li><strong>الإشعارات (<code>POST_NOTIFICATIONS</code>) والاهتزاز (<code>VIBRATE</code>):</strong> إذن اختياري على أندرويد 13 فأحدث لإظهار تنبيهات عند وصول رسائل جديدة. يمكنك تعطيله في أي وقت من إعدادات التطبيق أو النظام.</li>
+              <li><strong>الوسائط والملفات بدون أذونات واسعة:</strong> يستخدم التطبيق منتقي الصور الرسمي (<code>Android Photo Picker</code>) وإطار الوصول للتخزين (<code>SAF</code>) لقراءة الصورة أو الملف الذي تختاره فقط، ولا يطلب أذونات <code>READ_MEDIA_IMAGES</code> أو <code>READ_EXTERNAL_STORAGE</code> أو الموقع أو الكاميرا أو الميكروفون.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="ar-community">
+            <h2>6. المجتمع وعملات ياكسر الرقمية</h2>
+            <p>
+              يتضمن التطبيق ساحة مجتمع لمشاركة المنشورات والملصقات، بالإضافة إلى «عملات ياكسر» وهي عملات افتراضية مجانية تُكتسب من المهام اليومية والتفاعل وتُستخدم فقط لفتح حزم الملصقات والميزات الشكلية داخل التطبيق. لا توجد أي عمليات شراء مالية حقيقية أو ربط ببطاقات بنكية.
+            </p>
+          </section>
+
+          <section class="card" id="ar-third-party">
+            <h2>7. مزودو الخدمات الخارجيون</h2>
+            <p>يعتمد ياكسر فقط على خدمات جوجل الموثوقة التالية لتشغيل البنية التحتية:</p>
+            <ul>
+              <li><strong>Google Firebase Authentication &amp; Credential Manager:</strong> لتسجيل الدخول الآمن بحساب جوجل وإدارة الجلسات.</li>
+              <li><strong>Google Cloud Firestore:</strong> لتخزين البيانات والمحادثات المشفرة ومزامنتها لحظياً وفق قواعد أمان صارمة تمنع وصول أي طرف غير مصرح له.</li>
+            </ul>
+            <p>يمكنك مراجعة سياسة خصوصية Google Firebase عبر الموقع الرسمي: <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">firebase.google.com/support/privacy</a>.</p>
+          </section>
+
+          <section class="card" id="ar-retention">
+            <h2>8. الاحتفاظ بالبيانات وحذف الحساب</h2>
+            <ul>
+              <li><strong>الحذف التلقائي للرسائل:</strong> عند تفعيل مؤقت الحذف التلقائي في أي محادثة (10 ثوانٍ، 30 ثانية، 5 دقائق، ساعة، أو 24 ساعة)، تُحذف الرسائل نهائياً من قاعدة البيانات فور انتهاء المؤقت.</li>
+              <li><strong>حذف المحتوى من التطبيق:</strong> يمكنك حذف منشوراتك المجتمعية أو محادثاتك أو تسجيل الخروج لمسح بيانات الجلسة المحلية من الجهاز.</li>
+              <li><strong>الحذف الكامل والدائم للحساب:</strong> لطلب حذف حسابك وجميع بياناتك السحابية (الملف الشخصي، النسخ الاحتياطية، إدخال الدليل، والمنشورات) نهائياً، تفضل بزيارة <a href="delete-account.html">صفحة طلب حذف الحساب والبيانات</a> أو راسلنا مباشرة على <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a>.</li>
+            </ul>
+            <div class="callout">
+              ⏱️ تتم معالجة طلبات حذف الحساب الكامل خلال مدة أقصاها <strong>7 أيام عمل</strong>، وتُمسح كافة السجلات المرتبطة بحسابك بشكل نهائي.
+            </div>
+          </section>
+
+          <section class="card" id="ar-children">
+            <h2>9. خصوصية الأطفال</h2>
+            <p>
+              تطبيق ياكسر غير موجه للأطفال دون سن 13 عاماً (أو السن القانوني للموافقة الرقمية في بلدك)، ولا نجمع عن قصد بيانات شخصية من الأطفال. إذا علمت بأن طفلاً قد زوّدنا ببيانات شخصية، يرجى مراسلتنا لحذفها فوراً.
+            </p>
+          </section>
+
+          <section class="card" id="ar-contact">
+            <h2>10. التحديثات والتواصل معنا</h2>
+            <p>
+              قد نقوم بتحديث سياسة الخصوصية هذه عند إضافة ميزات جديدة أو لتلبية المتطلبات التنظيمية، وسيتم تحديث تاريخ «آخر تحديث» أعلى الصفحة دائماً.
+            </p>
+            <p>
+              لأي استفسار أو طلب يتعلق بالخصوصية، تواصل معنا عبر البريد الإلكتروني:
+              <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH VERSION ==================== -->
+    <div id="content-en" class="hidden">
+      <div class="hero">
+        <span class="hero-tag">🛡️ Official Privacy Policy &amp; Data Safety Center</span>
+        <h1>Privacy Policy — Yaksir (ياكسر)</h1>
+        <p>
+          <strong>Yaksir</strong> is built with strong encryption and privacy minimization at its core.
+          This Privacy Policy explains clearly what information is processed, how your messages and backups are encrypted,
+          which Android permissions are used, and how you can delete your messages or account at any time.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Application Name</span>
+            <span class="meta-value">Yaksir (ياكسر)</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Android Package ID</span>
+            <span class="meta-value"><code>com.aistudio.yaksir.vkmqpw</code></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Effective &amp; Last Updated</span>
+            <span class="meta-value">November 27, 2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Privacy Contact</span>
+            <span class="meta-value"><a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <aside class="toc" aria-label="Table of Contents">
+          <div class="toc-title">On This Page</div>
+          <ul>
+            <li><a href="#en-overview">1. Privacy Commitment</a></li>
+            <li><a href="#en-data">2. Information We Collect</a></li>
+            <li><a href="#en-safety">3. Google Play Data Safety</a></li>
+            <li><a href="#en-encryption">4. Encryption &amp; Backups</a></li>
+            <li><a href="#en-permissions">5. Android Permissions</a></li>
+            <li><a href="#en-community">6. Community &amp; Virtual Coins</a></li>
+            <li><a href="#en-third-party">7. Service Providers</a></li>
+            <li><a href="#en-retention">8. Data &amp; Account Deletion</a></li>
+            <li><a href="#en-children">9. Children's Privacy</a></li>
+            <li><a href="#en-contact">10. Contact &amp; Updates</a></li>
+          </ul>
+        </aside>
+
+        <div class="content-col">
+          <section class="card" id="en-overview">
+            <h2>1. Privacy Commitment</h2>
+            <p>
+              <strong>Yaksir</strong> provides encrypted real-time messaging, group rooms, cloud sync, a community feed, and in-app coin rewards.
+              We do not sell personal data, display third-party ads, or integrate ad trackers and data brokers.
+            </p>
+            <div class="pillars">
+              <div class="pillar">
+                <strong>AES-256-GCM Encryption</strong>
+                <span>Messages, compressed images, and files are encrypted on your device before cloud sync.</span>
+              </div>
+              <div class="pillar">
+                <strong>Least-Privilege Access</strong>
+                <span>Uses Android Photo Picker and SAF instead of broad device storage permissions.</span>
+              </div>
+              <div class="pillar">
+                <strong>Disappearing Messages</strong>
+                <span>Configurable room auto-delete timers ranging from 10 seconds to 24 hours.</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" id="en-data">
+            <h2>2. Information We Collect &amp; Process</h2>
+            <ul>
+              <li>
+                <strong>Account &amp; Authentication Data (Google Sign-In):</strong>
+                When you sign in via Jetpack Credential Manager and Firebase Authentication, we store your Firebase User ID (<code>UID</code>), display name, and private email address in your owner-only profile document. Your email is never exposed in the public directory.
+              </li>
+              <li>
+                <strong>Non-PII Discovery Directory:</strong>
+                To allow peers to start encrypted chats with you, your directory entry exposes only your display name, invite handle (e.g. <code>YK-XXXXXX</code>), and VIP badge status.
+              </li>
+              <li>
+                <strong>Encrypted Messages &amp; Media:</strong>
+                Message text, compressed JPEG images (max 560px), and file envelopes are encrypted client-side before being synced through Cloud Firestore to room members.
+              </li>
+              <li>
+                <strong>Community Hub &amp; Virtual Rewards:</strong>
+                Public posts, optional sticker IDs, reaction counts, virtual Yaksir Coins balance, and daily task progress are stored to power community features and cosmetic unlocks.
+              </li>
+              <li>
+                <strong>Local Device Preferences (DataStore):</strong>
+                Theme selection, language preference, notification toggle, local session state, and any custom room passphrases are stored locally on your device.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="en-safety">
+            <h2>3. Google Play Data Safety Summary</h2>
+            <p>The table below summarizes how data is handled in Yaksir:</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Data Category</th>
+                    <th>Specific Data</th>
+                    <th>Purpose</th>
+                    <th>Security &amp; Sharing</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Account Info</strong></td>
+                    <td>Display name, private email, UID</td>
+                    <td>Authentication &amp; profile sync</td>
+                    <td><span class="badge">Encrypted in transit</span> Not shared with advertisers</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Messages &amp; Files</strong></td>
+                    <td>Text, compressed photos, attachments</td>
+                    <td>Direct &amp; group messaging</td>
+                    <td><span class="badge">AES-256-GCM</span> Accessible only to room members</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Encrypted Backups</strong></td>
+                    <td>Cloud or local <code>.yks</code> vault snapshots</td>
+                    <td>User-initiated chat recovery</td>
+                    <td><span class="badge">PBKDF2 + AES-256-GCM</span> Protected by your password</td>
+                  </tr>
+                  <tr>
+                    <td><strong>App Activity</strong></td>
+                    <td>Virtual coin balance, quests, public posts</td>
+                    <td>In-app rewards &amp; community feed</td>
+                    <td><span class="badge badge-gold">Virtual only</span> No real-money billing</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card" id="en-encryption">
+            <h2>4. Encryption &amp; Backup Architecture</h2>
+            <ul>
+              <li>
+                <strong>Message Encryption:</strong> Messages are encrypted with <code>AES-256-GCM</code> using a unique random 12-byte IV per message and verified with a <code>SHA-256</code> key fingerprint.
+              </li>
+              <li>
+                <strong>Optional Room Passphrase (Zero-Knowledge):</strong> Users may set a shared secret passphrase on any conversation. Messages encrypted with a custom passphrase cannot be decrypted without that passphrase.
+              </li>
+              <li>
+                <strong>Password-Protected Backups:</strong> Cloud and exported <code>.yks</code> backups derive a 256-bit key from your chosen password via <code>PBKDF2-HMAC-SHA256</code> (12,000 iterations with random 16-byte salt) and encrypt the bundle with <code>AES-256-GCM</code>. We never store your backup password.
+              </li>
+            </ul>
+          </section>
+
+          <section class="card" id="en-permissions">
+            <h2>5. Android App Permissions</h2>
+            <ul>
+              <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Required for Firebase authentication and real-time Firestore messaging.</li>
+              <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>) &amp; Vibration (<code>VIBRATE</code>):</strong> Optional runtime permission (Android 13+) for instant alerts when encrypted messages arrive.</li>
+              <li><strong>Zero-Permission Media &amp; File Access:</strong> Uses Android's system Photo Picker and Storage Access Framework (SAF) so Yaksir only receives the specific items you choose. Yaksir does not request broad storage, location, camera, or microphone permissions.</li>
+            </ul>
+          </section>
+
+          <section class="card" id="en-community">
+            <h2>6. Community Feed &amp; Yaksir Coins</h2>
+            <p>
+              Yaksir Coins are strictly virtual, non-monetary rewards earned through daily check-ins, encrypted messaging milestones, and community participation. They can only be redeemed for in-app sticker packs, themes, and badges. Yaksir does not process real-world payments or financial information.
+            </p>
+          </section>
+
+          <section class="card" id="en-third-party">
+            <h2>7. Third-Party Infrastructure Providers</h2>
+            <p>Yaksir relies exclusively on Google Cloud / Firebase services for authentication and storage:</p>
+            <ul>
+              <li><strong>Google Firebase Authentication &amp; Credential Manager:</strong> Secure Google Sign-In and session management.</li>
+              <li><strong>Google Cloud Firestore:</strong> Real-time database protected by strict zero-trust security rules.</li>
+            </ul>
+            <p>Learn more at <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">firebase.google.com/support/privacy</a>.</p>
+          </section>
+
+          <section class="card" id="en-retention">
+            <h2>8. Data Retention &amp; Account Deletion</h2>
+            <ul>
+              <li><strong>Disappearing Messages:</strong> When an auto-delete timer is enabled (10s, 30s, 5m, 1h, or 24h), messages are permanently removed upon expiration.</li>
+              <li><strong>In-App Controls:</strong> You may delete your own community posts, delete rooms you own, or sign out to clear local session data.</li>
+              <li><strong>Permanent Account Deletion:</strong> To request complete deletion of your account and all cloud records (profile, encrypted backups, directory entry, and posts), visit our <a href="delete-account.html">Account Deletion page</a> or email <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a>.</li>
+            </ul>
+            <div class="callout">
+              ⏱️ Complete account deletion requests are processed within <strong>7 business days</strong>.
+            </div>
+          </section>
+
+          <section class="card" id="en-children">
+            <h2>9. Children's Privacy</h2>
+            <p>
+              Yaksir is not intended for children under the age of 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal data from children. Contact us if you believe a child has provided personal data so we can promptly delete it.
+            </p>
+          </section>
+
+          <section class="card" id="en-contact">
+            <h2>10. Policy Updates &amp; Contact Us</h2>
+            <p>
+              We may update this Privacy Policy from time to time as features evolve. Any changes will be reflected by the "Last Updated" date at the top of this page.
+            </p>
+            <p>
+              Questions or privacy requests? Contact us at
+              <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a>.
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <span id="footer-copy">© 2026 Yaksir (ياكسر) • <code>com.aistudio.yaksir.vkmqpw</code></span>
+      <span>
+        <a href="delete-account.html" id="footer-delete">حذف الحساب والبيانات</a> •
+        <a href="mailto:farayayoh@gmail.com">farayayoh@gmail.com</a>
+      </span>
+    </footer>
+  </main>
+
+  <script>
+    let isArabic = true;
+    let isDark = true;
+
+    function applyState() {
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+      document.getElementById("content-ar").classList.toggle("hidden", !isArabic);
+      document.getElementById("content-en").classList.toggle("hidden", isArabic);
+
+      document.getElementById("nav-brand-name").textContent = isArabic
+        ? "ياكسر — مركز الخصوصية والأمان"
+        : "Yaksir — Privacy & Security Center";
+      document.getElementById("nav-brand-sub").textContent = isArabic
+        ? "Yaksir Encrypted Messenger"
+        : "تطبيق ياكسر للرسائل المشفرة";
+      document.getElementById("nav-delete-link").textContent = isArabic
+        ? "حذف الحساب والبيانات"
+        : "Delete Account";
+      document.getElementById("footer-delete").textContent = isArabic
+        ? "حذف الحساب والبيانات"
+        : "Delete Account";
+      document.getElementById("print-btn").textContent = isArabic ? "🖨️ طباعة" : "🖨️ Print";
+      document.getElementById("lang-toggle").textContent = isArabic ? "English" : "العربية";
+      document.getElementById("theme-toggle").textContent = isDark
+        ? (isArabic ? "☀️ نهاري" : "☀️ Light")
+        : (isArabic ? "🌙 ليلي" : "🌙 Dark");
+
+      document.title = isArabic
+        ? "سياسة الخصوصية — تطبيق ياكسر | Yaksir Privacy Policy"
+        : "Privacy Policy — Yaksir | سياسة الخصوصية";
+    }
+
+    function toggleLang() {
+      isArabic = !isArabic;
+      applyState();
+    }
+
+    function toggleTheme() {
+      isDark = !isDark;
+      applyState();
+    }
+
+    // Auto-detect ?lang=en query param if linked from English store listing
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("lang") === "en") {
+      isArabic = false;
+    }
+    applyState();
+  </script>
+</body>
+</html>

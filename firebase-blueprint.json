@@ -1,0 +1,224 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile, Yaksir Coin wallet, unlocked sticker packs/features, and daily task progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "email": { "type": "string", "description": "Private user email" },
+        "coinBalance": { "type": "integer", "description": "Yaksir Coins digital currency balance" },
+        "unlockedPacks": { "type": "array", "description": "List of unlocked sticker pack IDs" },
+        "unlockedFeatures": { "type": "array", "description": "List of unlocked premium feature IDs" },
+        "claimedTasksDate": { "type": "string", "description": "YYYY-MM-DD of current daily task tracking" },
+        "claimedTaskIds": { "type": "array", "description": "IDs of daily tasks claimed on claimedTasksDate" },
+        "messagesSentToday": { "type": "integer", "description": "Encrypted messages sent today" },
+        "communityPostsToday": { "type": "integer", "description": "Community posts or reactions today" },
+        "activeAccent": { "type": "string", "description": "Active accent theme key" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "coinBalance",
+        "unlockedPacks",
+        "unlockedFeatures",
+        "claimedTasksDate",
+        "claimedTaskIds",
+        "messagesSentToday",
+        "communityPostsToday",
+        "activeAccent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DirectoryEntry": {
+      "title": "DirectoryEntry",
+      "description": "Public non-PII user directory entry for discovering peers in Yaksir.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "inviteHandle": { "type": "string" },
+        "vipBadge": { "type": "boolean" },
+        "discoverable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "inviteHandle",
+        "vipBadge",
+        "discoverable",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Direct or Group encrypted conversation with configurable auto-delete timer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "chatType": { "type": "string", "enum": ["DIRECT", "GROUP"] },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "autoDeleteSeconds": { "type": "integer" },
+        "encryptionFingerprint": { "type": "string" },
+        "customPassphrase": { "type": "boolean" },
+        "lastMessagePreview": { "type": "string" },
+        "lastMessageSenderName": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "chatType",
+        "ownerId",
+        "memberUids",
+        "inviteCode",
+        "autoDeleteSeconds",
+        "encryptionFingerprint",
+        "customPassphrase",
+        "lastMessagePreview",
+        "lastMessageSenderName",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatInvite": {
+      "title": "ChatInvite",
+      "description": "Group chat invite code lookup document.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "title": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "title", "ownerId", "active", "createdAt"]
+    },
+    "EncryptedMessage": {
+      "title": "EncryptedMessage",
+      "description": "AES-256-GCM encrypted message, compressed image, file attachment, or sticker.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderVip": { "type": "boolean" },
+        "memberUids": { "type": "array" },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "FILE", "STICKER", "SYSTEM"] },
+        "encryptedPayload": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "stickerId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileSizeBytes": { "type": "integer" },
+        "expiresAtMillis": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "senderVip",
+        "memberUids",
+        "messageType",
+        "encryptedPayload",
+        "ivBase64",
+        "createdAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Community interaction post for earning Yaksir Coins and sharing stickers.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorVip": { "type": "boolean" },
+        "visibility": { "type": "string", "enum": ["COMMUNITY"] },
+        "content": { "type": "string" },
+        "stickerId": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "likedByUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "authorVip",
+        "visibility",
+        "content",
+        "likesCount",
+        "likedByUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EncryptedBackup": {
+      "title": "EncryptedBackup",
+      "description": "Password-derived AES-256-GCM encrypted backup stored in the user's cloud vault.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "encryptedBlob": { "type": "string" },
+        "saltBase64": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "messageCount": { "type": "integer" },
+        "chatCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "encryptedBlob",
+        "saltBase64",
+        "ivBase64",
+        "messageCount",
+        "chatCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile, coin balance, unlocked items, and daily tasks."
+    },
+    "/users/{userId}/backups/{backupId}": {
+      "schema": { "$ref": "#/entities/EncryptedBackup" },
+      "description": "Owner-only encrypted cloud backup snapshots."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/DirectoryEntry" },
+      "description": "Non-PII discoverable user directory for starting encrypted chats."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Direct and group encrypted conversations."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/EncryptedMessage" },
+      "description": "Encrypted messages within a chat room."
+    },
+    "/chat_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/ChatInvite" },
+      "description": "Invite code lookup records for joining group conversations."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Public community hub posts."
+    }
+  }
+}

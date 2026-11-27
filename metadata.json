@@ -1,0 +1,6 @@
+{
+  "name": "ياكسر",
+  "description": "تطبيق رسائل مشفر مدعوم بفايربيز مع المزامنة السحابية والمحادثات الجماعية والعملات الرقمية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

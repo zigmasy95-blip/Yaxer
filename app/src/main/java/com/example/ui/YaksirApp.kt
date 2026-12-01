@@ -7,16 +7,26 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChatBubble
 import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Storefront
@@ -71,6 +81,7 @@ import com.example.ui.theme.AccentStyle
 import com.example.ui.theme.YaksirTheme
 import com.example.util.YaksirNotificationHelper
 import com.google.firebase.Firebase
+import com.google.firebase.FirebaseApp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -82,6 +93,98 @@ fun YaksirApp(initialChatId: String? = null) {
     val preferences = remember(context) { YaksirPreferences(context.applicationContext) }
     val localSettings by preferences.settingsFlow.collectAsStateWithLifecycle(initialValue = LocalAppSettings())
     val coroutineScope = rememberCoroutineScope()
+    val isFirebaseReady = remember(context) {
+        FirebaseApp.getApps(context.applicationContext).isNotEmpty()
+    }
+
+    val strings = remember(localSettings.language) { stringsFor(localSettings.language) }
+    val layoutDirection = if (localSettings.language == AppLanguage.AR) LayoutDirection.Rtl else LayoutDirection.Ltr
+
+    CompositionLocalProvider(
+        LocalStrings provides strings,
+        LocalLayoutDirection provides layoutDirection
+    ) {
+        if (!isFirebaseReady) {
+            YaksirTheme(themePreference = localSettings.themePreference) {
+                MissingFirebaseConfigScreen(
+                    currentLanguage = localSettings.language,
+                    onToggleLanguage = {
+                        val next = if (localSettings.language == AppLanguage.AR) AppLanguage.EN else AppLanguage.AR
+                        coroutineScope.launch { preferences.setLanguage(next) }
+                    }
+                )
+            }
+        } else {
+            FirebaseBackedYaksirApp(
+                initialChatId = initialChatId,
+                preferences = preferences,
+                localSettings = localSettings
+            )
+        }
+    }
+}
+
+@Composable
+private fun MissingFirebaseConfigScreen(
+    currentLanguage: AppLanguage,
+    onToggleLanguage: () -> Unit
+) {
+    val isArabic = currentLanguage == AppLanguage.AR
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .safeDrawingPadding()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Surface(
+            shape = RoundedCornerShape(24.dp),
+            tonalElevation = 4.dp,
+            modifier = Modifier.widthIn(max = 480.dp).fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Icon(
+                    imageVector = Icons.Outlined.CloudOff,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(48.dp)
+                )
+                Text(
+                    text = if (isArabic) "إعدادات Firebase غير مكتملة" else "Firebase Configuration Missing",
+                    style = MaterialTheme.typography.titleLarge,
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = if (isArabic) {
+                        "تم بناء هذا الملف بدون google-services.json. أضف GOOGLE_SERVICES_JSON و DEBUG_KEYSTORE_BASE64 في أسرار GitHub ثم أعد بناء التطبيق."
+                    } else {
+                        "This APK was built without google-services.json. Add GOOGLE_SERVICES_JSON and DEBUG_KEYSTORE_BASE64 to GitHub Actions secrets and rebuild."
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                FilledTonalButton(onClick = onToggleLanguage) {
+                    Text(if (isArabic) "English" else "العربية")
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FirebaseBackedYaksirApp(
+    initialChatId: String?,
+    preferences: YaksirPreferences,
+    localSettings: LocalAppSettings
+) {
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val strings = LocalStrings.current
 
     var currentUser by remember { mutableStateOf(Firebase.auth.currentUser) }
     var isRestoringSavedSession by remember { mutableStateOf(false) }
@@ -127,49 +230,41 @@ fun YaksirApp(initialChatId: String? = null) {
         }
     }
 
-    val strings = remember(localSettings.language) { stringsFor(localSettings.language) }
-    val layoutDirection = if (localSettings.language == AppLanguage.AR) LayoutDirection.Rtl else LayoutDirection.Ltr
-
-    CompositionLocalProvider(
-        LocalStrings provides strings,
-        LocalLayoutDirection provides layoutDirection
-    ) {
-        val user = currentUser
-        if (user == null && isRestoringSavedSession) {
-            YaksirTheme(themePreference = localSettings.themePreference) {
-                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        CircularProgressIndicator()
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Text(strings.restoringSession)
-                    }
+    val user = currentUser
+    if (user == null && isRestoringSavedSession) {
+        YaksirTheme(themePreference = localSettings.themePreference) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    CircularProgressIndicator()
+                    Spacer(modifier = Modifier.height(12.dp))
+                    Text(strings.restoringSession)
                 }
             }
-        } else if (user == null) {
-            YaksirTheme(themePreference = localSettings.themePreference) {
-                AuthScreen(
-                    currentLanguage = localSettings.language,
-                    savedAccount = localSettings.savedAccount,
-                    onChangeLanguage = { lang ->
-                        coroutineScope.launch { preferences.setLanguage(lang) }
-                    },
-                    onAuthSuccess = { currentUser = Firebase.auth.currentUser }
-                )
-            }
-        } else {
-            val uid = user.uid
-            androidx.compose.runtime.key(uid) {
-                AuthenticatedYaksirShell(
-                    currentUserId = uid,
-                    displayName = user.displayName,
-                    email = user.email,
-                    initialChatId = initialChatId,
-                    preferences = preferences
-                )
-            }
+        }
+    } else if (user == null) {
+        YaksirTheme(themePreference = localSettings.themePreference) {
+            AuthScreen(
+                currentLanguage = localSettings.language,
+                savedAccount = localSettings.savedAccount,
+                onChangeLanguage = { lang ->
+                    coroutineScope.launch { preferences.setLanguage(lang) }
+                },
+                onAuthSuccess = { currentUser = Firebase.auth.currentUser }
+            )
+        }
+    } else {
+        val uid = user.uid
+        androidx.compose.runtime.key(uid) {
+            AuthenticatedYaksirShell(
+                currentUserId = uid,
+                displayName = user.displayName,
+                email = user.email,
+                initialChatId = initialChatId,
+                preferences = preferences
+            )
         }
     }
 }
